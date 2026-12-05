@@ -87,12 +87,8 @@ export function ResultsPage() {
         categoryOverride: categoryDraft,
       });
       setIsEditingMaterial(false);
-    } catch (err) {
-      setReanalyzeError(
-        err instanceof Error
-          ? `${err.message} (Live Gemini re-analysis requires GEMINI_API_KEY configured.)`
-          : 'Could not re-analyze with correction'
-      );
+    } catch {
+      setReanalyzeError('Cannot re-analyze right now — please try again later or explore the demo.');
     } finally {
       setIsReanalyzing(false);
     }

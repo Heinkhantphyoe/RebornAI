@@ -9,7 +9,7 @@ import type {
   ScanInput,
   VideoGenerationState,
 } from '../types/reborn';
-import { getPresetById } from '../data/demoPresets';
+import { getPresetById, getPresetIdeaVideoUrl } from '../data/demoPresets';
 import { urlToCompressedDataUrl } from '../utils/imageHelpers';
 
 const STORAGE_KEY = 'reborn_ai_session_v1';
@@ -196,16 +196,14 @@ export function RebornProvider({ children }: { children: React.ReactNode }) {
   async function startVideoGeneration() {
     if (!selectedIdea || !analysisResult) return;
 
-    const preset = getPresetById(scanInput?.presetId);
-    const isHeroPresetIdea =
-      Boolean(preset && preset.preloadedAnalysis.reuseIdeas[0]?.id === selectedIdea.id);
+    const fallbackVideoUrl = getPresetIdeaVideoUrl(scanInput?.presetId, selectedIdea);
 
-    // In instant demo mode on the preset's featured idea, play the prepared demo video immediately
-    if (analysisResult.isDemoFallback && isHeroPresetIdea && preset?.fallbackVideoUrl) {
+    // In instant demo mode, play the prepared demo video for the selected idea immediately
+    if (analysisResult.isDemoFallback && fallbackVideoUrl) {
       setVideoState({
         status: 'ready-fallback',
         mode: 'prepared-video',
-        videoUrl: preset.fallbackVideoUrl,
+        videoUrl: fallbackVideoUrl,
         reason: 'Playing prepared demo transformation video.',
       });
       return;
@@ -221,7 +219,7 @@ export function RebornProvider({ children }: { children: React.ReactNode }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           prompt,
-          presetFallbackVideoUrl: preset?.fallbackVideoUrl,
+          presetFallbackVideoUrl: fallbackVideoUrl,
         }),
       });
       const data = await resp.json();

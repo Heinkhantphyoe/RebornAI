@@ -44,11 +44,11 @@ export function ScannerPage() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [stageIndex, setStageIndex] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [missingKeyError, setMissingKeyError] = useState(false);
+  const [showDemoFallback, setShowDemoFallback] = useState(false);
 
   async function handleFileSelect(file: File) {
     setErrorMsg(null);
-    setMissingKeyError(false);
+    setShowDemoFallback(false);
     try {
       const { dataUrl, mimeType: compressedMime } = await resizeImageFileToDataUrl(file);
       setPreviewUrl(dataUrl);
@@ -61,7 +61,7 @@ export function ScannerPage() {
 
   function handlePresetClick(preset: DemoPreset) {
     setErrorMsg(null);
-    setMissingKeyError(false);
+    setShowDemoFallback(false);
     setPreviewUrl(preset.wasteImageUrl);
     setMimeType('image/jpeg');
     setSelectedPresetId(preset.id);
@@ -88,7 +88,7 @@ export function ScannerPage() {
     }
 
     setErrorMsg(null);
-    setMissingKeyError(false);
+    setShowDemoFallback(false);
     setIsAnalyzing(true);
     setStageIndex(0);
 
@@ -109,12 +109,9 @@ export function ScannerPage() {
       };
       await runLiveAnalysis(input);
       navigate('/results');
-    } catch (err) {
-      const eWithCode = err as Error & { code?: string };
-      setErrorMsg(eWithCode.message || 'Analysis failed.');
-      if (eWithCode.code === 'MISSING_API_KEY') {
-        setMissingKeyError(true);
-      }
+    } catch {
+      setErrorMsg('Cannot analyze right now — please try one of our instant demos instead.');
+      setShowDemoFallback(true);
     } finally {
       window.clearInterval(timer);
       setIsAnalyzing(false);
@@ -366,14 +363,14 @@ export function ScannerPage() {
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D96B43]" />
                   <div className="space-y-2">
                     <p className="font-semibold">{errorMsg}</p>
-                    {missingKeyError && (
+                    {showDemoFallback && (
                       <button
                         type="button"
                         onClick={() => handleRunInstantDemo(activePreset)}
                         className="inline-flex items-center gap-1.5 rounded-lg bg-[#1F5E4B] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#174839]"
                       >
                         <Zap className="h-3.5 w-3.5" />
-                        Launch Instant Demo Instead
+                        See Instant Demo Instead
                       </button>
                     )}
                   </div>
@@ -407,7 +404,7 @@ export function ScannerPage() {
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#1F5E4B]/30 bg-[#E6EFEA]/60 px-5 py-3 text-xs font-semibold text-[#1F5E4B] transition hover:bg-[#E6EFEA]"
                 >
                   <Zap className="h-4 w-4 text-[#D96B43]" />
-                  <span>Instant Demo Result (No API Wait)</span>
+                  <span>Instant Demo Result</span>
                 </button>
               )}
             </div>

@@ -1,4 +1,4 @@
-import type { DemoPreset } from '../types/reborn';
+import type { DemoPreset, ReuseIdea } from '../types/reborn';
 
 export const DEMO_PRESETS: DemoPreset[] = [
   {
@@ -58,6 +58,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           targetBeneficiaryHint: 'Community family support centers or maternity donation drives',
           storySeed:
             'Tailoring scraps saved from disposal could become a comfortable everyday shirt for a growing child.',
+          fallbackVideoUrl: '/demo/videos/baby-shirt.mp4',
         },
         {
           id: 'reusable-market-totes',
@@ -80,6 +81,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           targetBeneficiaryHint: 'Zero-waste community markets and neighborhood book clubs',
           storySeed:
             'Offcuts that once swept the cutting room floor can replace dozens of single-use plastic bags.',
+          fallbackVideoUrl: '/demo/videos/grocery-pouch.mp4',
         },
         {
           id: 'quilt-cushion-covers',
@@ -101,6 +103,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           targetBeneficiaryHint: 'Community libraries, shelters, and early-learning centers',
           storySeed:
             'Small leftover panels stitched together can turn a bare floor into a warm reading corner.',
+          fallbackVideoUrl: '/demo/videos/cushion-cover.mp4',
         },
       ],
       opportunities: [
@@ -186,6 +189,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           targetBeneficiaryHint: 'After-school tutoring centers and low-income student households',
           storySeed:
             'Workshop wood offcuts can be planed and joined into a dedicated place for homework and curiosity.',
+          fallbackVideoUrl: '/demo/videos/study-table.mp4',
         },
         {
           id: 'book-step-stool',
@@ -202,6 +206,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           practicalNextStep: 'Group matching-thickness offcuts together for quick batch assembly.',
           targetBeneficiaryHint: 'Community classrooms and student hostels',
           storySeed: 'Short timber ends become tidy desktop shelves that keep schoolbooks organized.',
+          fallbackVideoUrl: '/demo/videos/book-rack.mp4',
         },
         {
           id: 'community-planter-boxes',
@@ -220,6 +225,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           practicalNextStep: 'Offer sorted lengths to a neighborhood urban-farming group.',
           targetBeneficiaryHint: 'School gardens and urban community farms',
           storySeed: 'Leftover workshop planks frame fresh soil for neighborhood vegetable beds.',
+          fallbackVideoUrl: '/demo/videos/plant-box.mp4',
         },
       ],
       opportunities: [
@@ -304,6 +310,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           targetBeneficiaryHint: 'Community co-working spaces, schools, and youth workshops',
           storySeed:
             'Clean recovered plastic gets a structured second life holding pencils and tools on a student’s desk.',
+          fallbackVideoUrl: '/demo/videos/desk-organizer.mp4',
         },
         {
           id: 'cable-hardware-bins',
@@ -320,6 +327,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           practicalNextStep: 'Standardize 2–3 bin footprints for easy stacking.',
           targetBeneficiaryHint: 'Repair cafés and school maker labs',
           storySeed: 'Single-purpose plastic packaging becomes years-long workshop organization.',
+          fallbackVideoUrl: '/demo/videos/hardware-bins.mp4',
         },
         {
           id: 'plant-labels-markers',
@@ -336,6 +344,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           practicalNextStep: 'Partner with a neighborhood garden to cut 50 reusable tags in one afternoon.',
           targetBeneficiaryHint: 'Urban farms and school botanical corners',
           storySeed: 'Tough plastic scraps keep community seedlings clearly labeled season after season.',
+          fallbackVideoUrl: '/demo/videos/plant-markers.mp4',
         },
       ],
       opportunities: [
@@ -421,6 +430,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           targetBeneficiaryHint: 'Vocational training centers, bicycle repair co-ops, and tool libraries',
           storySeed:
             'Leftover fabrication sheet metal keeps tools tidy in a neighborhood repair shop.',
+          fallbackVideoUrl: '/demo/videos/metal-tray.mp4',
         },
         {
           id: 'magnetic-parts-holder',
@@ -437,6 +447,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           practicalNextStep: 'Batch-cut 10 matching bracket strips from narrow scrap edges.',
           targetBeneficiaryHint: 'Community bicycle kitchens and carpentry clubs',
           storySeed: 'Narrow strip offcuts turn blank workshop walls into organized tool stations.',
+          fallbackVideoUrl: '/demo/videos/wall-tool-strip.mp4',
         },
         {
           id: 'verified-scrap-recovery',
@@ -453,6 +464,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           practicalNextStep: 'Contact a licensed local metal recycler or foundry workshop.',
           targetBeneficiaryHint: 'Local metal recycling enterprises',
           storySeed: 'Cleanly sorted offcuts re-enter circular manufacturing instead of landfill.',
+          fallbackVideoUrl: '/demo/videos/alloy-recovery.mp4',
         },
       ],
       opportunities: [
@@ -537,6 +549,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           targetBeneficiaryHint: 'Community urban farms, reforestation groups, and school gardens',
           storySeed:
             'Crop husks that might have been burned in the open instead nurture new seedlings without plastic bags.',
+          fallbackVideoUrl: '/demo/videos/seeding-pot.mp4',
         },
         {
           id: 'erosion-mulch-mats',
@@ -553,6 +566,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           practicalNextStep: 'Trial mats around 10 saplings at a community park planting day.',
           targetBeneficiaryHint: 'Reforestation volunteers and municipal tree nurseries',
           storySeed: 'Farm by-products protect young saplings from drought and weeds.',
+          fallbackVideoUrl: '/demo/videos/mulch-rings.mp4',
         },
         {
           id: 'mushroom-compost-substrate',
@@ -571,6 +585,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           practicalNextStep: 'Consult an experienced local urban mushroom grower before preparing substrate.',
           targetBeneficiaryHint: 'Social-enterprise urban farms',
           storySeed: 'Harvest leftovers feed both mushrooms and soil regeneration.',
+          fallbackVideoUrl: '/demo/videos/mushroom-substrate.mp4',
         },
       ],
       opportunities: [
@@ -655,6 +670,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           targetBeneficiaryHint: 'Community youth centers and back-to-school drives',
           storySeed:
             'Tough denim offcuts become a rugged book bag built to carry a student through the school year.',
+          fallbackVideoUrl: '/demo/videos/school-tote.mp4',
         },
         {
           id: 'maker-work-apron',
@@ -673,6 +689,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           practicalNextStep: 'Make a prototype apron for a local school art or carpentry club.',
           targetBeneficiaryHint: 'School art rooms and vocational trainees',
           storySeed: 'Discarded denim shields young makers while they learn hands-on crafts.',
+          fallbackVideoUrl: '/demo/videos/work-apron.mp4',
         },
         {
           id: 'padded-laptop-sleeve',
@@ -691,6 +708,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
           practicalNextStep: 'Standardize sleeve sizing for 13–14 inch school laptops.',
           targetBeneficiaryHint: 'Digital literacy nonprofits and student programs',
           storySeed: 'Two waste streams—denim and soft scraps—team up to protect learning devices.',
+          fallbackVideoUrl: '/demo/videos/laptop-sleeve.mp4',
         },
       ],
       opportunities: [
@@ -724,4 +742,18 @@ export const DEMO_PRESETS: DemoPreset[] = [
 export function getPresetById(id?: string | null): DemoPreset | undefined {
   if (!id) return undefined;
   return DEMO_PRESETS.find((preset) => preset.id === id);
+}
+
+/** Resolve the prepared demo video URL for a preset reuse idea (falls back to preset hero video). */
+export function getPresetIdeaVideoUrl(
+  presetId?: string | null,
+  idea?: ReuseIdea | null
+): string | undefined {
+  if (!presetId) return idea?.fallbackVideoUrl;
+  const preset = getPresetById(presetId);
+  if (!preset) return idea?.fallbackVideoUrl;
+  const matchedIdea = idea
+    ? preset.preloadedAnalysis.reuseIdeas.find((item) => item.id === idea.id)
+    : undefined;
+  return idea?.fallbackVideoUrl || matchedIdea?.fallbackVideoUrl || preset.fallbackVideoUrl;
 }

@@ -17,22 +17,22 @@ Reborn AI is an AI-powered waste transformation and social-impact discovery web 
   - **Environmental Impact Estimator**: Dynamic waste-diversion (`kg`) and avoided-emissions (`CO₂e`) range calculator.
 - **Second Life Studio (`/studio`)**:
   - Side-by-side **Original Material → AI Concept Visual** comparison.
-  - **Second-Life Visual Story Player**: Plays prepared `.mp4` demo videos for the 6 curated presets, live AI-generated video when a video provider is configured, or an interactive 3-scene **Storyboard Motion Reel** fallback.
+  - **Second-Life Visual Story Player**: Plays prepared `.mp4` demo videos for all 18 curated reuse ideas across the 6 presets, live AI-generated video when a video provider is configured, or an interactive 3-scene **Storyboard Motion Reel** fallback.
   - **Second-Life Story & Downloads**: Generates a headline, narrative, and social-impact quote with **Save Visual** (`.jpg`) and **Download Video** (`.mp4`) actions.
 - **Zero-Auth Experience**: No login or signup required; active scan state is stored in browser `sessionStorage`.
 
 ---
 
-## 6 Curated Demo Scenarios
+## 6 Curated Demo Scenarios (18 Demo Videos)
 
-| Material | Transformation | Demo Video |
-| --- | --- | --- |
-| Leftover Textile Scraps | Fabric scraps → Baby shirt | `demo/videos/baby-shirt.mp4` |
-| Timber & Plywood Offcuts | Wood offcuts → Study desk | `demo/videos/study-table.mp4` |
-| Clean HDPE Plastic Material | Clean plastic → Desk organizer | `demo/videos/desk-organizer.mp4` |
-| Sheet & Scrap Metal Offcuts | Metal offcuts → Tool tray | `demo/videos/metal-tray.mp4` |
-| Agricultural Fiber By-Products | Agri by-product → Seedling pots | `demo/videos/seeding-pot.mp4` |
-| Heavy Denim & Canvas Offcuts | Denim scraps → School book tote | `demo/videos/school-tote.mp4` |
+| Material | Option 1 | Option 2 | Option 3 |
+| --- | --- | --- | --- |
+| Leftover Textile Scraps | `baby-shirt.mp4` | `grocery-pouch.mp4` | `cushion-cover.mp4` |
+| Timber & Plywood Offcuts | `study-table.mp4` | `book-rack.mp4` | `plant-box.mp4` |
+| Clean HDPE Plastic Material | `desk-organizer.mp4` | `hardware-bins.mp4` | `plant-markers.mp4` |
+| Sheet & Scrap Metal Offcuts | `metal-tray.mp4` | `wall-tool-strip.mp4` | `alloy-recovery.mp4` |
+| Agricultural Fiber By-Products | `seeding-pot.mp4` | `mulch-rings.mp4` | `mushroom-substrate.mp4` |
+| Heavy Denim & Canvas Offcuts | `school-tote.mp4` | `work-apron.mp4` | `laptop-sleeve.mp4` |
 
 ---
 
@@ -128,7 +128,7 @@ Reborn/
 │   └── video-status.ts
 ├── demo/                    # Static sample assets copied to dist/demo on build
 │   ├── images/              # Before/after photos for the 6 presets
-│   └── videos/              # 6 transformation .mp4 demo videos
+│   └── videos/              # 18 transformation .mp4 demo videos (3 options × 6 materials)
 ├── src/
 │   ├── components/          # Layout and TrustSafetyModal
 │   ├── context/             # RebornContext session & API state provider

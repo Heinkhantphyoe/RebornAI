@@ -193,8 +193,22 @@ Return a JSON object following the schema:
     });
   } catch (err) {
     console.error('[/api/analyze] error:', err);
+    const rawMsg = err instanceof Error ? err.message : '';
+    const isQuotaError =
+      rawMsg.includes('429') ||
+      rawMsg.includes('RESOURCE_EXHAUSTED') ||
+      rawMsg.toLowerCase().includes('quota');
+
+    if (isQuotaError) {
+      return res.status(429).json({
+        code: 'QUOTA_EXCEEDED',
+        error: 'Cannot analyze right now — please see the demo instead.',
+      });
+    }
+
     return res.status(500).json({
-      error: err instanceof Error ? err.message : 'Failed to analyze material image',
+      code: 'ANALYSIS_FAILED',
+      error: 'Cannot analyze right now — please see the demo instead.',
     });
   }
 }

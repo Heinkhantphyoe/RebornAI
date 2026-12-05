@@ -14,7 +14,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useReborn } from '../context/RebornContext';
-import { getPresetById } from '../data/demoPresets';
+import { getPresetIdeaVideoUrl } from '../data/demoPresets';
 
 export function StudioPage() {
   const {
@@ -66,14 +66,10 @@ export function StudioPage() {
     return () => window.clearInterval(timer);
   }, [reelPlaying]);
 
-  // Auto-load the prepared demo video in instant demo mode on the preset's featured idea
+  // Auto-load the prepared demo video in instant demo mode for any preset idea
   useEffect(() => {
     if (!analysisResult?.isDemoFallback || !selectedIdea || videoState.status !== 'idle') return;
-    const preset = getPresetById(scanInput?.presetId);
-    const isHeroPresetIdea = Boolean(
-      preset && preset.preloadedAnalysis.reuseIdeas[0]?.id === selectedIdea.id
-    );
-    if (isHeroPresetIdea && preset?.fallbackVideoUrl) {
+    if (getPresetIdeaVideoUrl(scanInput?.presetId, selectedIdea)) {
       void startVideoGeneration();
     }
   }, [analysisResult, selectedIdea, scanInput?.presetId, videoState.status]);

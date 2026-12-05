@@ -41,6 +41,7 @@ export interface ReuseIdea {
   practicalNextStep: string;
   targetBeneficiaryHint: string;
   storySeed: string;
+  fallbackVideoUrl?: string;
 }
 
 export interface OpportunitySuggestion {
