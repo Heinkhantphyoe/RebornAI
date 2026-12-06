@@ -2,8 +2,9 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { Type } from '@google/genai';
 import {
   extractBase64Payload,
+  generateContentWithModelFallback,
   getGeminiClient,
-  getTextModel,
+  isQuotaError,
   TRUST_AND_SAFETY_SYSTEM_PROMPT,
 } from './_lib/gemini.js';
 
@@ -121,6 +122,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       notes?: string;
       materialOverride?: string;
       categoryOverride?: string;
+      preferredModel?: string;
     };
 
     if (!body.imageDataUrl) {
@@ -159,24 +161,27 @@ Return a JSON object following the schema:
 2. "reuseIdeas": Provide 3 to 4 realistic, practical, socially useful reuse possibilities tailored to this material (prioritize everyday usefulness, community benefit, or small-business craft over generic trinkets). Include concrete preparationSteps, toolsOrSkills, safetyConsiderations, a practicalNextStep, targetBeneficiaryHint, and a 1-sentence hopeful storySeed.
 3. "opportunities": Provide 2 to 3 suggested industry, workshop, or community organization profiles that could potentially use or benefit from this material. Every opportunity disclaimer must state that it is a suggested opportunity only and not a confirmed buyer, recipient, or partnership.`;
 
-    const response = await ai.models.generateContent({
-      model: getTextModel(),
-      contents: [
-        {
-          role: 'user',
-          parts: [
-            { inlineData: { data, mimeType } },
-            { text: userPrompt },
-          ],
+    const { response, model: usedModel } = await generateContentWithModelFallback(
+      ai,
+      {
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              { inlineData: { data, mimeType } },
+              { text: userPrompt },
+            ],
+          },
+        ],
+        config: {
+          systemInstruction: TRUST_AND_SAFETY_SYSTEM_PROMPT,
+          responseMimeType: 'application/json',
+          responseSchema: ANALYSIS_RESPONSE_SCHEMA,
+          temperature: 0.4,
         },
-      ],
-      config: {
-        systemInstruction: TRUST_AND_SAFETY_SYSTEM_PROMPT,
-        responseMimeType: 'application/json',
-        responseSchema: ANALYSIS_RESPONSE_SCHEMA,
-        temperature: 0.4,
       },
-    });
+      { preferredModel: body.preferredModel }
+    );
 
     const rawText = response.text?.trim();
     if (!rawText) {
@@ -189,17 +194,13 @@ Return a JSON object following the schema:
       ...parsed,
       generatedAt: new Date().toISOString(),
       isDemoFallback: false,
-      sourceLabel: `Gemini (${getTextModel()})`,
+      sourceLabel: `Gemini (${usedModel})`,
+      modelUsed: usedModel,
     });
   } catch (err) {
     console.error('[/api/analyze] error:', err);
-    const rawMsg = err instanceof Error ? err.message : '';
-    const isQuotaError =
-      rawMsg.includes('429') ||
-      rawMsg.includes('RESOURCE_EXHAUSTED') ||
-      rawMsg.toLowerCase().includes('quota');
 
-    if (isQuotaError) {
+    if (isQuotaError(err)) {
       return res.status(429).json({
         code: 'QUOTA_EXCEEDED',
         error: 'Cannot analyze right now — please see the demo instead.',

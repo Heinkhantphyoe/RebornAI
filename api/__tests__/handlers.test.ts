@@ -1,9 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import type { GoogleGenAI } from '@google/genai';
 import analyzeHandler from '../analyze';
 import generateImageHandler from '../generate-image';
 import generateVideoHandler from '../generate-video';
 import videoStatusHandler from '../video-status';
+import {
+  DEFAULT_TEXT_MODELS,
+  generateContentWithModelFallback,
+  getTextModels,
+} from '../_lib/gemini';
 
 function createMockRes() {
   let statusCode = 200;
@@ -262,5 +268,76 @@ describe('Serverless API handlers', () => {
       if (prevKreaKey !== undefined) process.env.KREA_API_KEY = prevKreaKey;
       else delete process.env.KREA_API_KEY;
     }
+  });
+
+  it('getTextModels orders the configured models and prioritizes preferredModel', () => {
+    const prevModels = process.env.GEMINI_TEXT_MODELS;
+    const prevModel = process.env.GEMINI_TEXT_MODEL;
+    delete process.env.GEMINI_TEXT_MODELS;
+    delete process.env.GEMINI_TEXT_MODEL;
+
+    try {
+      expect(getTextModels()).toEqual([...DEFAULT_TEXT_MODELS]);
+      expect(getTextModels('gemini-3.1-flash-lite')).toEqual([
+        'gemini-3.1-flash-lite',
+        'gemini-4-neon',
+        'gemini-4-hydrogen',
+        'gemini-3.6-flash-lite',
+        'gemini-3-flash-live',
+      ]);
+
+      process.env.GEMINI_TEXT_MODELS = 'gemini-4-neon,gemini-4-hydrogen,gemini-3.1-flash-lite';
+      expect(getTextModels('auto')).toEqual([
+        'gemini-4-neon',
+        'gemini-4-hydrogen',
+        'gemini-3.1-flash-lite',
+      ]);
+    } finally {
+      if (prevModels !== undefined) process.env.GEMINI_TEXT_MODELS = prevModels;
+      else delete process.env.GEMINI_TEXT_MODELS;
+      if (prevModel !== undefined) process.env.GEMINI_TEXT_MODEL = prevModel;
+      else delete process.env.GEMINI_TEXT_MODEL;
+    }
+  });
+
+  it('generateContentWithModelFallback switches models when earlier models are unavailable', async () => {
+    const generateContent = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('404 NOT_FOUND: model not available'))
+      .mockRejectedValueOnce(new Error('429 RESOURCE_EXHAUSTED: quota exceeded'))
+      .mockResolvedValueOnce({ text: '{"ok":true}' });
+
+    const mockAi = {
+      models: { generateContent },
+    } as unknown as GoogleGenAI;
+
+    const result = await generateContentWithModelFallback(
+      mockAi,
+      { contents: [{ role: 'user', parts: [{ text: 'analyze' }] }] },
+      {
+        models: [
+          'gemini-4-neon',
+          'gemini-4-hydrogen',
+          'gemini-3.6-flash-lite',
+          'gemini-3.1-flash-lite',
+          'gemini-3-flash-live',
+        ],
+      }
+    );
+
+    expect(result.model).toBe('gemini-3.6-flash-lite');
+    expect(result.response.text).toBe('{"ok":true}');
+    expect(generateContent).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({ model: 'gemini-4-neon' })
+    );
+    expect(generateContent).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({ model: 'gemini-4-hydrogen' })
+    );
+    expect(generateContent).toHaveBeenNthCalledWith(
+      3,
+      expect.objectContaining({ model: 'gemini-3.6-flash-lite' })
+    );
   });
 });

@@ -80,7 +80,8 @@ Reborn AI is an AI-powered waste transformation and social-impact discovery web 
 | Variable | Default | Description |
 | --- | --- | --- |
 | `GEMINI_API_KEY` | — | Required for live `/api/analyze` material scanning and Gemini-generated stories |
-| `GEMINI_TEXT_MODEL` | `gemini-2.5-flash` | Gemini model used for material analysis and story generation |
+| `GEMINI_TEXT_MODEL` | `gemini-4-neon` | Primary Gemini model used for material analysis and story generation |
+| `GEMINI_TEXT_MODELS` | `gemini-4-neon,gemini-4-hydrogen,gemini-3.6-flash-lite,gemini-3.1-flash-lite,gemini-3-flash-live` | Comma-separated fallback list tried in order if a model is unavailable |
 | `IMAGE_PROVIDER` | `none` | Concept image provider: `none`, `cloudflare`, `openai`, `fal`, or `gemini` |
 | `IMAGE_MODEL` | `@cf/black-forest-labs/flux-1-schnell` | Model ID for the selected image provider |
 | `CLOUDFLARE_ACCOUNT_ID` | — | Cloudflare account ID (when `IMAGE_PROVIDER=cloudflare`) |

@@ -58,6 +58,7 @@ export interface AnalysisResponse {
   generatedAt: string;
   isDemoFallback?: boolean;
   sourceLabel?: string;
+  modelUsed?: string;
 }
 
 export interface ConceptResult {

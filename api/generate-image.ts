@@ -1,6 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { Type } from '@google/genai';
-import { getGeminiClient, getTextModel, TRUST_AND_SAFETY_SYSTEM_PROMPT } from './_lib/gemini.js';
+import {
+  generateContentWithModelFallback,
+  getGeminiClient,
+  TRUST_AND_SAFETY_SYSTEM_PROMPT,
+} from './_lib/gemini.js';
 
 const STORY_SCHEMA = {
   type: Type.OBJECT,
@@ -44,8 +48,7 @@ Return JSON with:
 - socialImpactMessage: A concise shareable 1-sentence message inspired by "Your waste could be someone else's treasure."
 - imagePrompt: A clean, photorealistic editorial product/lifestyle prompt depicting the finished upcycled item in natural daylight.`;
 
-  const response = await ai.models.generateContent({
-    model: getTextModel(),
+  const { response } = await generateContentWithModelFallback(ai, {
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
     config: {
       systemInstruction: TRUST_AND_SAFETY_SYSTEM_PROMPT,
